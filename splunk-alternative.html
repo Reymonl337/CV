@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogAnalyzer - Бесплатная альтернатива Splunk</title>
+    <link rel="stylesheet" href="splunk-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>LogAnalyzer</h1>
+            <p class="subtitle">Бесплатная альтернатива Splunk для обучения</p>
+        </header>
+
+        <div class="search-panel">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder='Поиск логов (например: "error", "status:404", "user:admin")'>
+                <button id="searchBtn" onclick="searchLogs()">Поиск</button>
+                <button id="clearBtn" onclick="clearSearch()">Очистить</button>
+            </div>
+
+            <div class="filters">
+                <label>
+                    Уровень:
+                    <select id="levelFilter" onchange="applyFilters()">
+                        <option value="">Все</option>
+                        <option value="INFO">INFO</option>
+                        <option value="WARNING">WARNING</option>
+                        <option value="ERROR">ERROR</option>
+                        <option value="CRITICAL">CRITICAL</option>
+                    </select>
+                </label>
+
+                <label>
+                    Период:
+                    <select id="timeFilter" onchange="applyFilters()">
+                        <option value="all">Все время</option>
+                        <option value="1h">Последний час</option>
+                        <option value="24h">Последние 24 часа</option>
+                        <option value="7d">Последние 7 дней</option>
+                    </select>
+                </label>
+
+                <label>
+                    <input type="checkbox" id="regexMode" onchange="searchLogs()">
+                    Использовать RegEx
+                </label>
+            </div>
+        </div>
+
+        <div class="stats-panel">
+            <div class="stat-card">
+                <h3>Всего логов</h3>
+                <div class="stat-value" id="totalLogs">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Ошибки</h3>
+                <div class="stat-value error" id="errorCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Предупреждения</h3>
+                <div class="stat-value warning" id="warningCount">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Найдено</h3>
+                <div class="stat-value" id="matchCount">0</div>
+            </div>
+        </div>
+
+        <div class="chart-panel">
+            <h3>Распределение по уровням</h3>
+            <div class="chart" id="levelChart"></div>
+        </div>
+
+        <div class="log-panel">
+            <div class="panel-header">
+                <h3>Журнал событий</h3>
+                <div class="panel-controls">
+                    <button onclick="exportLogs()">Экспорт CSV</button>
+                    <button onclick="generateSampleLogs()">Генерировать примеры</button>
+                    <button onclick="uploadLogs()">Загрузить файл</button>
+                    <input type="file" id="fileInput" style="display:none" accept=".log,.txt" onchange="handleFileUpload(event)">
+                </div>
+            </div>
+
+            <div class="log-container" id="logContainer">
+                <div class="log-placeholder">
+                    Нажмите "Генерировать примеры" для создания демонстрационных логов
+                    или "Загрузить файл" для анализа своих логов
+                </div>
+            </div>
+        </div>
+
+        <div class="timeline-panel">
+            <h3>Временная шкала событий</h3>
+            <div class="timeline" id="timeline"></div>
+        </div>
+
+        <footer>
+            <p>LogAnalyzer - Образовательный инструмент для анализа логов</p>
+            <p>Поддерживает поиск, фильтрацию, визуализацию и экспорт данных</p>
+        </footer>
+    </div>
+
+    <script src="splunk-script.js"></script>
+</body>
+</html>
