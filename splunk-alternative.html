@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LogMonitor - Бесплатная альтернатива Splunk</title>
+    <link rel="stylesheet" href="splunk-styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>📊 LogMonitor</h1>
+                <p class="tagline">Бесплатная платформа для анализа логов и мониторинга</p>
+            </div>
+            <div class="header-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Всего событий:</span>
+                    <span class="stat-value" id="totalEvents">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">За последний час:</span>
+                    <span class="stat-value" id="recentEvents">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Ошибки:</span>
+                    <span class="stat-value error" id="errorCount">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <button class="tab-btn active" data-tab="search">🔍 Поиск логов</button>
+            <button class="tab-btn" data-tab="dashboard">📈 Dashboard</button>
+            <button class="tab-btn" data-tab="realtime">⚡ Реальное время</button>
+            <button class="tab-btn" data-tab="learn">📚 Обучение</button>
+        </nav>
+
+        <!-- Search Tab -->
+        <div class="tab-content active" id="search-tab">
+            <div class="search-section">
+                <div class="search-bar">
+                    <input type="text" id="searchInput" placeholder='Поиск: error, status=404, host="server-1" AND level=ERROR' class="search-input">
+                    <button id="searchBtn" class="btn btn-primary">Искать</button>
+                    <button id="loadSampleBtn" class="btn btn-secondary">Загрузить примеры</button>
+                </div>
+
+                <div class="time-range">
+                    <label>Временной диапазон:</label>
+                    <select id="timeRange">
+                        <option value="15m">Последние 15 минут</option>
+                        <option value="1h" selected>Последний час</option>
+                        <option value="24h">Последние 24 часа</option>
+                        <option value="7d">Последние 7 дней</option>
+                        <option value="30d">Последние 30 дней</option>
+                        <option value="custom">Выбрать вручную</option>
+                    </select>
+                </div>
+
+                <div class="filters">
+                    <label>Фильтры:</label>
+                    <select id="levelFilter">
+                        <option value="">Все уровни</option>
+                        <option value="INFO">INFO</option>
+                        <option value="WARN">WARN</option>
+                        <option value="ERROR">ERROR</option>
+                        <option value="DEBUG">DEBUG</option>
+                        <option value="FATAL">FATAL</option>
+                    </select>
+                    <select id="sourceFilter">
+                        <option value="">Все источники</option>
+                        <option value="server-1">server-1</option>
+                        <option value="server-2">server-2</option>
+                        <option value="database">database</option>
+                        <option value="nginx">nginx</option>
+                        <option value="app">app</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="results-section">
+                <div class="results-header">
+                    <h3>Результаты поиска (<span id="resultCount">0</span>)</h3>
+                    <div class="view-options">
+                        <button class="view-btn active" data-view="table">📋 Таблица</button>
+                        <button class="view-btn" data-view="raw">📄 Raw</button>
+                        <button class="view-btn" data-view="json">{ } JSON</button>
+                    </div>
+                </div>
+
+                <div id="resultsContainer" class="results-container">
+                    <div class="empty-state">
+                        <p>Введите запрос или загрузите примеры данных для начала</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div class="tab-content" id="dashboard-tab">
+            <div class="dashboard-grid">
+                <div class="dashboard-card">
+                    <h3>События по уровню</h3>
+                    <canvas id="levelChart"></canvas>
+                </div>
+                <div class="dashboard-card">
+                    <h3>События по времени</h3>
+                    <canvas id="timelineChart"></canvas>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Топ источников</h3>
+                    <div id="topSources"></div>
+                </div>
+                <div class="dashboard-card">
+                    <h3>Топ ошибок</h3>
+                    <div id="topErrors"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-time Tab -->
+        <div class="tab-content" id="realtime-tab">
+            <div class="realtime-controls">
+                <button id="startRealtime" class="btn btn-success">▶ Начать мониторинг</button>
+                <button id="stopRealtime" class="btn btn-danger" disabled>⏸ Остановить</button>
+                <button id="clearRealtime" class="btn btn-secondary">🗑 Очистить</button>
+                <span class="realtime-status">Статус: <span id="realtimeStatus">Остановлено</span></span>
+            </div>
+            <div class="realtime-container" id="realtimeContainer">
+                <div class="empty-state">
+                    <p>Нажмите "Начать мониторинг" для отслеживания событий в реальном времени</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Tab -->
+        <div class="tab-content" id="learn-tab">
+            <div class="learning-section">
+                <h2>🎓 Обучающий режим</h2>
+
+                <div class="tutorial-card">
+                    <h3>Основы анализа логов</h3>
+                    <p>LogMonitor - это бесплатная образовательная платформа для изучения анализа логов, вдохновленная Splunk.</p>
+
+                    <h4>Основные возможности:</h4>
+                    <ul>
+                        <li><strong>Поиск и фильтрация:</strong> Найдите нужные события используя ключевые слова и фильтры</li>
+                        <li><strong>Dashboard:</strong> Визуализируйте метрики и тренды</li>
+                        <li><strong>Реальное время:</strong> Мониторинг событий по мере их поступления</li>
+                        <li><strong>Анализ паттернов:</strong> Выявление аномалий и закономерностей</li>
+                    </ul>
+
+                    <h4>Примеры запросов:</h4>
+                    <div class="query-examples">
+                        <div class="query-example">
+                            <code>error</code>
+                            <p>Найти все события содержащие слово "error"</p>
+                        </div>
+                        <div class="query-example">
+                            <code>level=ERROR</code>
+                            <p>Все события с уровнем ERROR</p>
+                        </div>
+                        <div class="query-example">
+                            <code>status=500</code>
+                            <p>Все события с HTTP статусом 500</p>
+                        </div>
+                        <div class="query-example">
+                            <code>host="server-1" AND level=WARN</code>
+                            <p>Предупреждения с конкретного хоста</p>
+                        </div>
+                        <div class="query-example">
+                            <code>database timeout</code>
+                            <p>События связанные с таймаутами БД</p>
+                        </div>
+                    </div>
+
+                    <h4>Уровни логов:</h4>
+                    <div class="log-levels">
+                        <span class="level-badge debug">DEBUG</span> - Детальная отладочная информация
+                        <span class="level-badge info">INFO</span> - Информационные сообщения
+                        <span class="level-badge warn">WARN</span> - Предупреждения о потенциальных проблемах
+                        <span class="level-badge error">ERROR</span> - Ошибки требующие внимания
+                        <span class="level-badge fatal">FATAL</span> - Критические ошибки системы
+                    </div>
+
+                    <h4>Быстрый старт:</h4>
+                    <ol>
+                        <li>Перейдите на вкладку "Поиск логов"</li>
+                        <li>Нажмите "Загрузить примеры" для генерации тестовых данных</li>
+                        <li>Попробуйте различные запросы из примеров выше</li>
+                        <li>Используйте фильтры для уточнения результатов</li>
+                        <li>Изучите Dashboard для визуализации данных</li>
+                    </ol>
+                </div>
+
+                <div class="tutorial-card">
+                    <h3>💡 Полезные советы</h3>
+                    <ul>
+                        <li>Используйте временные диапазоны для ограничения объема данных</li>
+                        <li>Комбинируйте фильтры для точного поиска</li>
+                        <li>Реальное время полезно для отладки live-систем</li>
+                        <li>Dashboard помогает увидеть общую картину</li>
+                        <li>Изучайте паттерны ошибок для предотвращения проблем</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="splunk-script.js"></script>
+</body>
+</html>
