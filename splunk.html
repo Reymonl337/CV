@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Безкоштовні альтернативи Splunk для навчання</title>
+    <link rel="stylesheet" href="splunk-styles.css">
+</head>
+<body class="splunk-page">
+
+<!-- Background Effects -->
+<div class="bg-grid"></div>
+<div class="bg-glow glow-1"></div>
+<div class="bg-glow glow-2"></div>
+<div class="bg-glow glow-3"></div>
+
+<div class="sp-container">
+
+    <!-- ==================== HERO ==================== -->
+    <section class="sp-hero sp-fade-in" id="top">
+        <div class="sp-hero-badge">Open Source &amp; Free</div>
+        <h1>Безкоштовні альтернативи Splunk для навчання</h1>
+        <p class="sp-hero-sub">
+            Повний гід по безкоштовних інструментах для аналізу логів, SIEM та моніторингу.
+            Вивчайте кібербезпеку без витрат на ліцензії.
+        </p>
+        <div class="sp-hero-stats">
+            <div class="sp-stat">
+                <span class="sp-stat-num" data-target="7" data-suffix="+">0</span>
+                <span class="sp-stat-label">Інструментів</span>
+            </div>
+            <div class="sp-stat">
+                <span class="sp-stat-num" data-target="100" data-suffix="%">0</span>
+                <span class="sp-stat-label">Безкоштовно</span>
+            </div>
+            <div class="sp-stat">
+                <span class="sp-stat-num" data-target="5" data-suffix="">0</span>
+                <span class="sp-stat-label">Кроків навчання</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== NAV LINKS ==================== -->
+    <div style="text-align:center; margin: 10px 0 30px;">
+        <a href="#tools" class="sp-btn sp-btn-outline" style="margin:4px;">Інструменти</a>
+        <a href="#compare" class="sp-btn sp-btn-outline" style="margin:4px;">Порівняння</a>
+        <a href="#install" class="sp-btn sp-btn-outline" style="margin:4px;">Встановлення</a>
+        <a href="#roadmap" class="sp-btn sp-btn-outline" style="margin:4px;">Шлях навчання</a>
+        <a href="#resources" class="sp-btn sp-btn-outline" style="margin:4px;">Ресурси</a>
+        <a href="#faq" class="sp-btn sp-btn-outline" style="margin:4px;">FAQ</a>
+    </div>
+
+    <!-- ==================== WHY ALTERNATIVES ==================== -->
+    <section class="sp-fade-in">
+        <h2 class="sp-section-title"><span class="sp-icon">&#9889;</span> Навіщо шукати альтернативи Splunk?</h2>
+        <p class="sp-section-desc">
+            Splunk — потужна платформа для аналізу машинних даних, але її ліцензія коштує від $1,800/рік за 1 ГБ/день.
+            Для студентів та початківців це нереальна сума. На щастя, існують повністю безкоштовні та open-source рішення,
+            які дозволяють вивчити ті самі концепції: збір логів, пошук, кореляція подій, візуалізація та реагування на загрози.
+        </p>
+    </section>
+
+    <!-- ==================== FILTER + CARDS ==================== -->
+    <section id="tools" class="sp-fade-in">
+        <h2 class="sp-section-title"><span class="sp-icon">&#128736;</span> Інструменти</h2>
+        <p class="sp-section-desc">Оберіть категорію або перегляньте всі безкоштовні альтернативи.</p>
+
+        <div class="sp-filters">
+            <button class="sp-filter-btn active" data-filter="all">Всі</button>
+            <button class="sp-filter-btn" data-filter="siem">SIEM</button>
+            <button class="sp-filter-btn" data-filter="logs">Лог-менеджмент</button>
+            <button class="sp-filter-btn" data-filter="viz">Візуалізація</button>
+            <button class="sp-filter-btn" data-filter="xdr">XDR / Endpoint</button>
+        </div>
+
+        <div class="sp-cards">
+
+            <!-- ===== ELK Stack ===== -->
+            <div class="sp-card" data-tags="siem logs viz" style="--card-accent: #f7d048;">
+                <div class="sp-card-header">
+                    <div class="sp-card-logo" style="background: linear-gradient(135deg, #f7d048, #f0a030);">ELK</div>
+                    <div>
+                        <div class="sp-card-title">Elastic Stack (ELK)</div>
+                        <div class="sp-card-license">Apache 2.0 / SSPL &bull; elastic.co</div>
+                    </div>
+                </div>
+                <p class="sp-card-desc">
+                    Elasticsearch + Logstash + Kibana — найпопулярніша альтернатива Splunk.
+                    Повнотекстовий пошук, агрегації, дашборди, SIEM-модуль з ML-детекцією аномалій та MITRE ATT&CK маппінгом.
+                </p>
+                <div class="sp-card-tags">
+                    <span class="sp-tag tag-siem">SIEM</span>
+                    <span class="sp-tag tag-logs">Логи</span>
+                    <span class="sp-tag tag-viz">Дашборди</span>
+                    <span class="sp-tag tag-free">Безкоштовно</span>
+                </div>
+                <div class="sp-card-metrics">
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">70k+</span>
+                        <span class="sp-metric-label">GitHub Stars</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">8/10</span>
+                        <span class="sp-metric-label">Легкість</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">8.x</span>
+                        <span class="sp-metric-label">Версія</span>
+                    </div>
+                </div>
+                <ul class="sp-card-features">
+                    <li>Kibana — потужні дашборди та візуалізації</li>
+                    <li>Elastic Security — SIEM з правилами детекції</li>
+                    <li>Beats агенти для збору даних з будь-яких джерел</li>
+                    <li>KQL — мова запитів, схожа на Splunk SPL</li>
+                    <li>ML-модуль для виявлення аномалій</li>
+                </ul>
+                <div class="sp-card-actions">
+                    <a href="https://www.elastic.co/downloads/" target="_blank" class="sp-btn sp-btn-primary">Завантажити</a>
+                    <a href="https://www.elastic.co/guide/index.html" target="_blank" class="sp-btn sp-btn-outline">Документація</a>
+                </div>
+            </div>
+
+            <!-- ===== Wazuh ===== -->
+            <div class="sp-card" data-tags="siem xdr" style="--card-accent: #3cbcf6;">
+                <div class="sp-card-header">
+                    <div class="sp-card-logo" style="background: linear-gradient(135deg, #3cbcf6, #1a8fd4);">W</div>
+                    <div>
+                        <div class="sp-card-title">Wazuh</div>
+                        <div class="sp-card-license">GPLv2 &bull; wazuh.com</div>
+                    </div>
+                </div>
+                <p class="sp-card-desc">
+                    Open-source SIEM та XDR платформа. Моніторинг ендпоінтів, аналіз вразливостей,
+                    перевірка відповідності стандартам (PCI-DSS, GDPR), FIM та активне реагування на загрози.
+                </p>
+                <div class="sp-card-tags">
+                    <span class="sp-tag tag-siem">SIEM</span>
+                    <span class="sp-tag tag-xdr">XDR</span>
+                    <span class="sp-tag tag-free">Безкоштовно</span>
+                </div>
+                <div class="sp-card-metrics">
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">11k+</span>
+                        <span class="sp-metric-label">GitHub Stars</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">7/10</span>
+                        <span class="sp-metric-label">Легкість</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">4.x</span>
+                        <span class="sp-metric-label">Версія</span>
+                    </div>
+                </div>
+                <ul class="sp-card-features">
+                    <li>Агентний збір логів з ендпоінтів та хмар</li>
+                    <li>Правила кореляції та декодери подій</li>
+                    <li>Сканування вразливостей та FIM</li>
+                    <li>Інтеграція з VirusTotal та MITRE ATT&CK</li>
+                    <li>Дашборди через Kibana або власний UI</li>
+                </ul>
+                <div class="sp-card-actions">
+                    <a href="https://wazuh.com/install/" target="_blank" class="sp-btn sp-btn-primary">Завантажити</a>
+                    <a href="https://documentation.wazuh.com/" target="_blank" class="sp-btn sp-btn-outline">Документація</a>
+                </div>
+            </div>
+
+            <!-- ===== Graylog ===== -->
+            <div class="sp-card" data-tags="logs viz" style="--card-accent: #ff3633;">
+                <div class="sp-card-header">
+                    <div class="sp-card-logo" style="background: linear-gradient(135deg, #ff3633, #c41e1e);">GL</div>
+                    <div>
+                        <div class="sp-card-title">Graylog</div>
+                        <div class="sp-card-license">SSPL &bull; graylog.org</div>
+                    </div>
+                </div>
+                <p class="sp-card-desc">
+                    Централізований лог-менеджмент з інтуїтивним веб-інтерфейсом.
+                    Пошук, алерти, стріми для маршрутизації логів та екстрактори для парсингу — як «Splunk-lite».
+                </p>
+                <div class="sp-card-tags">
+                    <span class="sp-tag tag-logs">Логи</span>
+                    <span class="sp-tag tag-viz">Дашборди</span>
+                    <span class="sp-tag tag-free">Безкоштовно</span>
+                </div>
+                <div class="sp-card-metrics">
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">7k+</span>
+                        <span class="sp-metric-label">GitHub Stars</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">9/10</span>
+                        <span class="sp-metric-label">Легкість</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">5.x</span>
+                        <span class="sp-metric-label">Версія</span>
+                    </div>
+                </div>
+                <ul class="sp-card-features">
+                    <li>GQL — мова запитів, схожа на Splunk SPL</li>
+                    <li>Стріми та правила маршрутизації логів</li>
+                    <li>Екстрактори для парсингу без коду</li>
+                    <li>Geo-IP маппінг та алерти</li>
+                    <li>Sidecar агенти для збору даних</li>
+                </ul>
+                <div class="sp-card-actions">
+                    <a href="https://graylog.org/downloads/" target="_blank" class="sp-btn sp-btn-primary">Завантажити</a>
+                    <a href="https://go2docs.graylog.org/" target="_blank" class="sp-btn sp-btn-outline">Документація</a>
+                </div>
+            </div>
+
+            <!-- ===== OpenSearch ===== -->
+            <div class="sp-card" data-tags="siem logs viz" style="--card-accent: #00a3e0;">
+                <div class="sp-card-header">
+                    <div class="sp-card-logo" style="background: linear-gradient(135deg, #00a3e0, #005eb8);">OS</div>
+                    <div>
+                        <div class="sp-card-title">OpenSearch</div>
+                        <div class="sp-card-license">Apache 2.0 &bull; opensearch.org</div>
+                    </div>
+                </div>
+                <p class="sp-card-desc">
+                    Форк Elasticsearch від Amazon. Повністю open-source з вбудованим Security Analytics,
+                    алертами, аномалій-детекцією та OpenSearch Dashboards для візуалізації.
+                </p>
+                <div class="sp-card-tags">
+                    <span class="sp-tag tag-siem">SIEM</span>
+                    <span class="sp-tag tag-logs">Логи</span>
+                    <span class="sp-tag tag-viz">Дашборди</span>
+                    <span class="sp-tag tag-free">Безкоштовно</span>
+                </div>
+                <div class="sp-card-metrics">
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">10k+</span>
+                        <span class="sp-metric-label">GitHub Stars</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">7/10</span>
+                        <span class="sp-metric-label">Легкість</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">2.x</span>
+                        <span class="sp-metric-label">Версія</span>
+                    </div>
+                </div>
+                <ul class="sp-card-features">
+                    <li>100% Apache 2.0 — без обмежень ліцензії</li>
+                    <li>Security Analytics з правилами Sigma</li>
+                    <li>Вбудована ML-детекція аномалій</li>
+                    <li>OpenSearch Dashboards (форк Kibana)</li>
+                    <li>Сумісність з Logstash та Beats</li>
+                </ul>
+                <div class="sp-card-actions">
+                    <a href="https://opensearch.org/downloads.html" target="_blank" class="sp-btn sp-btn-primary">Завантажити</a>
+                    <a href="https://opensearch.org/docs/latest/" target="_blank" class="sp-btn sp-btn-outline">Документація</a>
+                </div>
+            </div>
+
+            <!-- ===== Grafana + Loki ===== -->
+            <div class="sp-card" data-tags="logs viz" style="--card-accent: #f46800;">
+                <div class="sp-card-header">
+                    <div class="sp-card-logo" style="background: linear-gradient(135deg, #f46800, #e0440e);">GF</div>
+                    <div>
+                        <div class="sp-card-title">Grafana + Loki</div>
+                        <div class="sp-card-license">AGPLv3 &bull; grafana.com</div>
+                    </div>
+                </div>
+                <p class="sp-card-desc">
+                    Grafana — найкращий інструмент для дашбордів. Loki — легковагий лог-агрегатор від тієї ж команди.
+                    Разом вони дають потужну систему моніторингу та аналізу логів з мінімальними ресурсами.
+                </p>
+                <div class="sp-card-tags">
+                    <span class="sp-tag tag-logs">Логи</span>
+                    <span class="sp-tag tag-viz">Візуалізація</span>
+                    <span class="sp-tag tag-free">Безкоштовно</span>
+                </div>
+                <div class="sp-card-metrics">
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">65k+</span>
+                        <span class="sp-metric-label">GitHub Stars</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">8/10</span>
+                        <span class="sp-metric-label">Легкість</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">11.x</span>
+                        <span class="sp-metric-label">Версія</span>
+                    </div>
+                </div>
+                <ul class="sp-card-features">
+                    <li>Grafana — 100+ типів візуалізацій</li>
+                    <li>Loki — індексація лише метаданих (економія ресурсів)</li>
+                    <li>LogQL — мова запитів для логів</li>
+                    <li>Promtail / Alloy агенти для збору</li>
+                    <li>Інтеграція з Prometheus, Tempo, Mimir</li>
+                </ul>
+                <div class="sp-card-actions">
+                    <a href="https://grafana.com/grafana/download" target="_blank" class="sp-btn sp-btn-primary">Завантажити</a>
+                    <a href="https://grafana.com/docs/" target="_blank" class="sp-btn sp-btn-outline">Документація</a>
+                </div>
+            </div>
+
+            <!-- ===== Security Onion ===== -->
+            <div class="sp-card" data-tags="siem xdr" style="--card-accent: #8b5cf6;">
+                <div class="sp-card-header">
+                    <div class="sp-card-logo" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9);">SO</div>
+                    <div>
+                        <div class="sp-card-title">Security Onion</div>
+                        <div class="sp-card-license">GPLv2 &bull; securityonionsolutions.com</div>
+                    </div>
+                </div>
+                <p class="sp-card-desc">
+                    Linux-дистрибутив для моніторингу мережевої безпеки. Включає Suricata, Zeek, Elasticsearch,
+                    Kibana та власну консоль SOC. Ідеальний для навчання threat hunting та incident response.
+                </p>
+                <div class="sp-card-tags">
+                    <span class="sp-tag tag-siem">SIEM</span>
+                    <span class="sp-tag tag-xdr">Network Security</span>
+                    <span class="sp-tag tag-free">Безкоштовно</span>
+                </div>
+                <div class="sp-card-metrics">
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">3k+</span>
+                        <span class="sp-metric-label">GitHub Stars</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">6/10</span>
+                        <span class="sp-metric-label">Легкість</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">2.4</span>
+                        <span class="sp-metric-label">Версія</span>
+                    </div>
+                </div>
+                <ul class="sp-card-features">
+                    <li>Suricata IDS/IPS для мережевого аналізу</li>
+                    <li>Zeek для метаданих мережевого трафіку</li>
+                    <li>SOC Console для розслідування інцидентів</li>
+                    <li>PCAP-аналіз та threat hunting</li>
+                    <li>Все-в-одному: встановив і працюєш</li>
+                </ul>
+                <div class="sp-card-actions">
+                    <a href="https://securityonionsolutions.com/software" target="_blank" class="sp-btn sp-btn-primary">Завантажити</a>
+                    <a href="https://docs.securityonion.net/" target="_blank" class="sp-btn sp-btn-outline">Документація</a>
+                </div>
+            </div>
+
+            <!-- ===== TheHive + Cortex ===== -->
+            <div class="sp-card" data-tags="siem xdr" style="--card-accent: #fbbf24;">
+                <div class="sp-card-header">
+                    <div class="sp-card-logo" style="background: linear-gradient(135deg, #fbbf24, #d97706);">TH</div>
+                    <div>
+                        <div class="sp-card-title">TheHive + Cortex</div>
+                        <div class="sp-card-license">AGPLv3 &bull; thehive-project.org</div>
+                    </div>
+                </div>
+                <p class="sp-card-desc">
+                    Платформа для управління інцидентами безпеки (Incident Response). Cortex додає автоматичний аналіз
+                    артефактів через 100+ аналізаторів. Ідеально доповнює будь-який SIEM.
+                </p>
+                <div class="sp-card-tags">
+                    <span class="sp-tag tag-siem">Incident Response</span>
+                    <span class="sp-tag tag-xdr">Аналіз загроз</span>
+                    <span class="sp-tag tag-free">Безкоштовно</span>
+                </div>
+                <div class="sp-card-metrics">
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">5k+</span>
+                        <span class="sp-metric-label">GitHub Stars</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">6/10</span>
+                        <span class="sp-metric-label">Легкість</span>
+                    </div>
+                    <div class="sp-metric">
+                        <span class="sp-metric-val">5.x</span>
+                        <span class="sp-metric-label">Версія</span>
+                    </div>
+                </div>
+                <ul class="sp-card-features">
+                    <li>Кейс-менеджмент для SOC-аналітиків</li>
+                    <li>Cortex — 100+ аналізаторів артефактів</li>
+                    <li>Інтеграція з MISP для Threat Intelligence</li>
+                    <li>REST API для автоматизації</li>
+                    <li>Колаборація команди в реальному часі</li>
+                </ul>
+                <div class="sp-card-actions">
+                    <a href="https://docs.strangebee.com/" target="_blank" class="sp-btn sp-btn-primary">Завантажити</a>
+                    <a href="https://docs.strangebee.com/" target="_blank" class="sp-btn sp-btn-outline">Документація</a>
+                </div>
+            </div>
+
+        </div><!-- /sp-cards -->
+    </section>
+
+    <!-- ==================== COMPARISON TABLE ==================== -->
+    <section id="compare" class="sp-fade-in">
+        <h2 class="sp-section-title"><span class="sp-icon">&#128202;</span> Порівняльна таблиця</h2>
+        <p class="sp-section-desc">Швидке порівняння всіх інструментів за ключовими параметрами.</p>
+
+        <div class="sp-table-wrap">
+            <table class="sp-table">
+                <thead>
+                    <tr>
+                        <th>Інструмент</th>
+                        <th>Ліцензія</th>
+                        <th>SIEM</th>
+                        <th>Логи</th>
+                        <th>Дашборди</th>
+                        <th>XDR</th>
+                        <th>Легкість</th>
+                        <th>Ресурси</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ELK Stack</strong></td>
+                        <td>Apache 2.0</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-partial">&#9679;</td>
+                        <td><span class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;</span></td>
+                        <td>Середні</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Wazuh</strong></td>
+                        <td>GPLv2</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td><span class="rating">&#9733;&#9733;&#9733;&#9734;&#9734;</span></td>
+                        <td>Низькі</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Graylog</strong></td>
+                        <td>SSPL</td>
+                        <td class="check-partial">&#9679;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-no">&#10008;</td>
+                        <td><span class="rating">&#9733;&#9733;&#9733;&#9733;&#9733;</span></td>
+                        <td>Низькі</td>
+                    </tr>
+                    <tr>
+                        <td><strong>OpenSearch</strong></td>
+                        <td>Apache 2.0</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-partial">&#9679;</td>
+                        <td><span class="rating">&#9733;&#9733;&#9733;&#9734;&#9734;</span></td>
+                        <td>Середні</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Grafana + Loki</strong></td>
+                        <td>AGPLv3</td>
+                        <td class="check-no">&#10008;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-no">&#10008;</td>
+                        <td><span class="rating">&#9733;&#9733;&#9733;&#9733;&#9734;</span></td>
+                        <td>Низькі</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Security Onion</strong></td>
+                        <td>GPLv2</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td><span class="rating">&#9733;&#9733;&#9733;&#9734;&#9734;</span></td>
+                        <td>Високі</td>
+                    </tr>
+                    <tr>
+                        <td><strong>TheHive + Cortex</strong></td>
+                        <td>AGPLv3</td>
+                        <td class="check-partial">&#9679;</td>
+                        <td class="check-no">&#10008;</td>
+                        <td class="check-partial">&#9679;</td>
+                        <td class="check-yes">&#10004;</td>
+                        <td><span class="rating">&#9733;&#9733;&#9733;&#9734;&#9734;</span></td>
+                        <td>Середні</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="text-align:center; color:#8b949e; font-size:13px; margin-top:10px;">
+            <span class="check-yes">&#10004;</span> Повна підтримка &nbsp;&nbsp;
+            <span class="check-partial">&#9679;</span> Часткова &nbsp;&nbsp;
+            <span class="check-no">&#10008;</span> Відсутня
+        </p>
+    </section>
+
+    <!-- ==================== INSTALLATION GUIDES ==================== -->
+    <section id="install" class="sp-fade-in">
+        <h2 class="sp-section-title"><span class="sp-icon">&#128187;</span> Швидке встановлення (Docker)</h2>
+        <p class="sp-section-desc">Всі інструменти можна запустити через Docker за кілька хвилин. Натисніть для розгортання інструкцій.</p>
+
+        <!-- ELK -->
+        <div class="sp-install">
+            <div class="sp-install-header">
+                <span class="sp-install-title">ELK Stack (Elasticsearch + Kibana)</span>
+                <span class="sp-install-toggle">+</span>
+            </div>
+            <div class="sp-install-body">
+                <div class="sp-code-block"><button class="sp-copy-btn">Копіювати</button><span class="comment"># Створити мережу Docker</span>
+<span class="cmd">docker network create</span> <span class="string">elastic</span>
+
+<span class="comment"># Запустити Elasticsearch</span>
+<span class="cmd">docker run</span> <span class="flag">-d --name</span> <span class="string">elasticsearch</span> \
+  <span class="flag">--net</span> <span class="string">elastic</span> \
+  <span class="flag">-p</span> <span class="string">9200:9200</span> \
+  <span class="flag">-e</span> <span class="string">"discovery.type=single-node"</span> \
+  <span class="flag">-e</span> <span class="string">"xpack.security.enabled=false"</span> \
+  <span class="cmd">docker.elastic.co/elasticsearch/elasticsearch:8.15.0</span>
+
+<span class="comment"># Запустити Kibana</span>
+<span class="cmd">docker run</span> <span class="flag">-d --name</span> <span class="string">kibana</span> \
+  <span class="flag">--net</span> <span class="string">elastic</span> \
+  <span class="flag">-p</span> <span class="string">5601:5601</span> \
+  <span class="cmd">docker.elastic.co/kibana/kibana:8.15.0</span>
+
+<span class="comment"># Відкрити: http://localhost:5601</span></div>
+            </div>
+        </div>
+
+        <!-- Wazuh -->
+        <div class="sp-install">
+            <div class="sp-install-header">
+                <span class="sp-install-title">Wazuh (All-in-One)</span>
+                <span class="sp-install-toggle">+</span>
+            </div>
+            <div class="sp-install-body">
+                <div class="sp-code-block"><button class="sp-copy-btn">Копіювати</button><span class="comment"># Клонувати репозиторій Wazuh Docker</span>
+<span class="cmd">git clone</span> <span class="string">https://github.com/wazuh/wazuh-docker.git</span> \
+  <span class="flag">-b</span> <span class="string">v4.9.0</span>
+
+<span class="cmd">cd</span> <span class="string">wazuh-docker/single-node</span>
+
+<span class="comment"># Згенерувати сертифікати</span>
+<span class="cmd">docker compose</span> <span class="flag">-f</span> <span class="string">generate-indexer-certs.yml</span> <span class="cmd">run</span> <span class="flag">--rm</span> generator
+
+<span class="comment"># Запустити всі сервіси</span>
+<span class="cmd">docker compose up</span> <span class="flag">-d</span>
+
+<span class="comment"># Відкрити: https://localhost:443</span>
+<span class="comment"># Логін: admin / SecretPassword</span></div>
+            </div>
+        </div>
+
+        <!-- Graylog -->
+        <div class="sp-install">
+            <div class="sp-install-header">
+                <span class="sp-install-title">Graylog</span>
+                <span class="sp-install-toggle">+</span>
+            </div>
+            <div class="sp-install-body">
+                <div class="sp-code-block"><button class="sp-copy-btn">Копіювати</button><span class="comment"># Запустити MongoDB</span>
+<span class="cmd">docker run</span> <span class="flag">-d --name</span> <span class="string">mongo</span> \
+  <span class="cmd">mongo:6.0</span>
+
+<span class="comment"># Запустити OpenSearch</span>
+<span class="cmd">docker run</span> <span class="flag">-d --name</span> <span class="string">opensearch</span> \
+  <span class="flag">-e</span> <span class="string">"discovery.type=single-node"</span> \
+  <span class="flag">-e</span> <span class="string">"DISABLE_SECURITY_PLUGIN=true"</span> \
+  <span class="cmd">opensearchproject/opensearch:2.12.0</span>
+
+<span class="comment"># Запустити Graylog</span>
+<span class="cmd">docker run</span> <span class="flag">-d --name</span> <span class="string">graylog</span> \
+  <span class="flag">--link</span> <span class="string">mongo --link opensearch</span> \
+  <span class="flag">-p</span> <span class="string">9000:9000 -p 12201:12201/udp</span> \
+  <span class="flag">-e</span> <span class="string">GRAYLOG_HTTP_EXTERNAL_URI="http://localhost:9000/"</span> \
+  <span class="cmd">graylog/graylog:5.2</span>
+
+<span class="comment"># Відкрити: http://localhost:9000</span>
+<span class="comment"># Логін: admin / admin</span></div>
+            </div>
+        </div>
+
+        <!-- Grafana + Loki -->
+        <div class="sp-install">
+            <div class="sp-install-header">
+                <span class="sp-install-title">Grafana + Loki</span>
+                <span class="sp-install-toggle">+</span>
+            </div>
+            <div class="sp-install-body">
+                <div class="sp-code-block"><button class="sp-copy-btn">Копіювати</button><span class="comment"># Запустити Loki</span>
+<span class="cmd">docker run</span> <span class="flag">-d --name</span> <span class="string">loki</span> \
+  <span class="flag">-p</span> <span class="string">3100:3100</span> \
+  <span class="cmd">grafana/loki:2.9.0</span>
+
+<span class="comment"># Запустити Grafana</span>
+<span class="cmd">docker run</span> <span class="flag">-d --name</span> <span class="string">grafana</span> \
+  <span class="flag">-p</span> <span class="string">3000:3000</span> \
+  <span class="cmd">grafana/grafana:latest</span>
+
+<span class="comment"># Відкрити: http://localhost:3000</span>
+<span class="comment"># Логін: admin / admin</span>
+<span class="comment"># Додати Loki як Data Source: http://loki:3100</span></div>
+            </div>
+        </div>
+
+        <!-- Security Onion -->
+        <div class="sp-install">
+            <div class="sp-install-header">
+                <span class="sp-install-title">Security Onion (ISO)</span>
+                <span class="sp-install-toggle">+</span>
+            </div>
+            <div class="sp-install-body">
+                <div class="sp-code-block"><button class="sp-copy-btn">Копіювати</button><span class="comment"># Security Onion встановлюється як окремий Linux-дистрибутив</span>
+<span class="comment"># 1. Завантажити ISO з: https://securityonionsolutions.com/software</span>
+<span class="comment"># 2. Створити VM (мін. 16 GB RAM, 200 GB диск)</span>
+<span class="comment"># 3. Завантажитись з ISO та слідувати інсталятору</span>
+
+<span class="comment"># Або через Docker (тестовий режим):</span>
+<span class="cmd">git clone</span> <span class="string">https://github.com/Security-Onion-Solutions/securityonion.git</span>
+<span class="cmd">cd</span> <span class="string">securityonion</span>
+<span class="cmd">sudo bash</span> <span class="string">so-setup-minimal</span>
+
+<span class="comment"># Мінімальні вимоги: 4 ядра CPU, 16 GB RAM</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== LEARNING ROADMAP ==================== -->
+    <section id="roadmap" class="sp-fade-in">
+        <h2 class="sp-section-title"><span class="sp-icon">&#127891;</span> Шлях навчання: від нуля до SOC-аналітика</h2>
+        <p class="sp-section-desc">Покроковий план вивчення SIEM та аналізу логів з безкоштовними інструментами.</p>
+
+        <div class="sp-roadmap">
+            <div class="sp-roadmap-step" data-step="1">
+                <h4>Основи: Linux та мережі</h4>
+                <p>
+                    Встановіть Ubuntu/Debian у VM. Вивчіть базові команди: <code>grep</code>, <code>awk</code>, <code>tail -f</code>,
+                    <code>journalctl</code>. Зрозумійте TCP/IP, DNS, HTTP, syslog. Це фундамент для роботи з будь-яким SIEM.
+                </p>
+            </div>
+            <div class="sp-roadmap-step" data-step="2">
+                <h4>Перший SIEM: Graylog або ELK</h4>
+                <p>
+                    Розгорніть Graylog (найпростіший старт) або ELK через Docker. Надсилайте syslog з вашої VM.
+                    Навчіться шукати, фільтрувати та створювати дашборди. Спробуйте парсити Apache/Nginx логи.
+                </p>
+            </div>
+            <div class="sp-roadmap-step" data-step="3">
+                <h4>Безпека: Wazuh + правила детекції</h4>
+                <p>
+                    Встановіть Wazuh агент на вашу VM. Налаштуйте правила для виявлення brute-force атак,
+                    змін файлів (FIM), підозрілих процесів. Вивчіть формат правил та створіть власні декодери.
+                </p>
+            </div>
+            <div class="sp-roadmap-step" data-step="4">
+                <h4>Threat Hunting: Security Onion</h4>
+                <p>
+                    Розгорніть Security Onion. Аналізуйте мережевий трафік через Suricata та Zeek.
+                    Практикуйтесь на PCAP-файлах з <a href="https://www.malware-traffic-analysis.net/" target="_blank" style="color:#38bdf8;">malware-traffic-analysis.net</a>.
+                    Вивчіть MITRE ATT&CK фреймворк.
+                </p>
+            </div>
+            <div class="sp-roadmap-step" data-step="5">
+                <h4>Incident Response: TheHive + автоматизація</h4>
+                <p>
+                    Інтегруйте TheHive з вашим SIEM. Створюйте кейси, аналізуйте артефакти через Cortex.
+                    Напишіть playbook для автоматичного реагування. Підготуйтесь до сертифікацій:
+                    CompTIA Security+, Elastic Certified Analyst, BTL1.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== RESOURCES ==================== -->
+    <section id="resources" class="sp-fade-in">
+        <h2 class="sp-section-title"><span class="sp-icon">&#128218;</span> Ресурси для навчання</h2>
+        <p class="sp-section-desc">Безкоштовні курси, лабораторії та спільноти.</p>
+
+        <div class="sp-resources">
+            <div class="sp-resource">
+                <div class="sp-resource-type">Лабораторія</div>
+                <h4>Elastic Security Labs</h4>
+                <p>Безкоштовне хмарне середовище для практики з Elastic SIEM. 14-денний trial.</p>
+                <a href="https://www.elastic.co/security-labs" target="_blank">elastic.co/security-labs &rarr;</a>
+            </div>
+            <div class="sp-resource">
+                <div class="sp-resource-type">Курс</div>
+                <h4>Wazuh Training</h4>
+                <p>Офіційні безкоштовні курси від Wazuh: від встановлення до створення правил.</p>
+                <a href="https://wazuh.com/community/" target="_blank">wazuh.com/community &rarr;</a>
+            </div>
+            <div class="sp-resource">
+                <div class="sp-resource-type">Практика</div>
+                <h4>CyberDefenders</h4>
+                <p>Blue Team CTF платформа з реальними SIEM-челенджами та PCAP-аналізом.</p>
+                <a href="https://cyberdefenders.org/" target="_blank">cyberdefenders.org &rarr;</a>
+            </div>
+            <div class="sp-resource">
+                <div class="sp-resource-type">Практика</div>
+                <h4>LetsDefend</h4>
+                <p>Симулятор SOC-аналітика. Працюйте з алертами, інцидентами та логами в реальному часі.</p>
+                <a href="https://letsdefend.io/" target="_blank">letsdefend.io &rarr;</a>
+            </div>
+            <div class="sp-resource">
+                <div class="sp-resource-type">Дані</div>
+                <h4>Malware Traffic Analysis</h4>
+                <p>Безкоштовні PCAP-файли з реальним шкідливим трафіком для аналізу.</p>
+                <a href="https://www.malware-traffic-analysis.net/" target="_blank">malware-traffic-analysis.net &rarr;</a>
+            </div>
+            <div class="sp-resource">
+                <div class="sp-resource-type">Спільнота</div>
+                <h4>Reddit: r/blueteamsec</h4>
+                <p>Спільнота Blue Team спеціалістів. Новини, інструменти, обговорення SIEM.</p>
+                <a href="https://www.reddit.com/r/blueteamsec/" target="_blank">reddit.com/r/blueteamsec &rarr;</a>
+            </div>
+            <div class="sp-resource">
+                <div class="sp-resource-type">Фреймворк</div>
+                <h4>MITRE ATT&CK</h4>
+                <p>База знань про тактики та техніки атакуючих. Основа для правил детекції в SIEM.</p>
+                <a href="https://attack.mitre.org/" target="_blank">attack.mitre.org &rarr;</a>
+            </div>
+            <div class="sp-resource">
+                <div class="sp-resource-type">Правила</div>
+                <h4>Sigma Rules</h4>
+                <p>Універсальний формат правил детекції. Конвертується в ELK, Splunk, Graylog та інші.</p>
+                <a href="https://github.com/SigmaHQ/sigma" target="_blank">github.com/SigmaHQ/sigma &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== FAQ ==================== -->
+    <section id="faq" class="sp-fade-in">
+        <h2 class="sp-section-title"><span class="sp-icon">&#10067;</span> Часті питання (FAQ)</h2>
+
+        <div class="sp-faq">
+            <div class="sp-faq-item">
+                <div class="sp-faq-q">
+                    Чи можна повністю замінити Splunk безкоштовними інструментами?
+                    <span class="sp-faq-arrow">&#9660;</span>
+                </div>
+                <div class="sp-faq-a">
+                    Так, для навчання та невеликих проектів — абсолютно. ELK Stack + Wazuh покривають 90% функціоналу Splunk:
+                    збір логів, пошук, дашборди, SIEM-правила, алерти. Для enterprise-рівня можуть знадобитися додаткові
+                    налаштування та більше ресурсів, але для вивчення концепцій — це ідеальна комбінація.
+                </div>
+            </div>
+            <div class="sp-faq-item">
+                <div class="sp-faq-q">
+                    Скільки оперативної пам'яті потрібно для лабораторії?
+                    <span class="sp-faq-arrow">&#9660;</span>
+                </div>
+                <div class="sp-faq-a">
+                    Мінімум: 8 GB RAM для Graylog або Grafana+Loki. Рекомендовано: 16 GB для ELK або Wazuh.
+                    Security Onion потребує мінімум 16 GB. Найкращий варіант — виділити VM з 16-32 GB RAM.
+                    Можна також використовувати хмарні VM (AWS Free Tier, Oracle Cloud Free Tier).
+                </div>
+            </div>
+            <div class="sp-faq-item">
+                <div class="sp-faq-q">
+                    Який інструмент обрати першим для початківця?
+                    <span class="sp-faq-arrow">&#9660;</span>
+                </div>
+                <div class="sp-faq-a">
+                    <strong>Graylog</strong> — якщо хочете швидко почати з лог-менеджменту (найпростіший інтерфейс).<br>
+                    <strong>ELK Stack</strong> — якщо хочете вивчити найпопулярніший стек на ринку праці.<br>
+                    <strong>Wazuh</strong> — якщо цікавить саме кібербезпека та endpoint-моніторинг.<br>
+                    Рекомендація: почніть з Graylog для розуміння концепцій, потім переходьте на ELK + Wazuh.
+                </div>
+            </div>
+            <div class="sp-faq-item">
+                <div class="sp-faq-q">
+                    Чи допоможе це знайти роботу в кібербезпеці?
+                    <span class="sp-faq-arrow">&#9660;</span>
+                </div>
+                <div class="sp-faq-a">
+                    Безумовно. Досвід роботи з ELK, Wazuh та Security Onion — це саме те, що шукають роботодавці
+                    для позицій SOC Analyst, Security Engineer, SIEM Engineer. Додайте до цього сертифікації
+                    (CompTIA Security+, Elastic Certified) та практику на CyberDefenders/LetsDefend — і ви
+                    будете конкурентоспроможним кандидатом.
+                </div>
+            </div>
+            <div class="sp-faq-item">
+                <div class="sp-faq-q">
+                    Де взяти тестові логи для практики?
+                    <span class="sp-faq-arrow">&#9660;</span>
+                </div>
+                <div class="sp-faq-a">
+                    1. <strong>Ваша власна система</strong> — syslog, auth.log, Apache/Nginx логи.<br>
+                    2. <strong>Elastic SIEM sample data</strong> — вбудовані тестові дані в Kibana.<br>
+                    3. <strong>EVTX-ATTACK-SAMPLES</strong> — Windows Event Logs з атаками (GitHub).<br>
+                    4. <strong>Malware Traffic Analysis</strong> — PCAP-файли з реальним трафіком.<br>
+                    5. <strong>Boss of the SOC (BOTS)</strong> — CTF-датасети від Splunk (працюють і в ELK).
+                </div>
+            </div>
+            <div class="sp-faq-item">
+                <div class="sp-faq-q">
+                    Чим OpenSearch відрізняється від Elasticsearch?
+                    <span class="sp-faq-arrow">&#9660;</span>
+                </div>
+                <div class="sp-faq-a">
+                    OpenSearch — це форк Elasticsearch 7.10, створений Amazon після зміни ліцензії Elastic на SSPL.
+                    OpenSearch залишається повністю Apache 2.0. Функціонально вони дуже схожі, але OpenSearch має
+                    вбудований Security Analytics та не потребує окремої ліцензії для security-функцій.
+                    Для навчання обидва варіанти підходять однаково добре.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SPLUNK vs FREE STACK ==================== -->
+    <section class="sp-fade-in">
+        <h2 class="sp-section-title"><span class="sp-icon">&#9878;</span> Splunk vs Безкоштовний стек: що ви отримуєте</h2>
+
+        <div class="sp-table-wrap">
+            <table class="sp-table">
+                <thead>
+                    <tr>
+                        <th>Функція</th>
+                        <th>Splunk Enterprise</th>
+                        <th>ELK + Wazuh (Free)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Вартість</td>
+                        <td>від $1,800/рік (1 ГБ/день)</td>
+                        <td class="check-yes">$0 (необмежено)</td>
+                    </tr>
+                    <tr>
+                        <td>Збір логів</td>
+                        <td>Universal Forwarder</td>
+                        <td>Beats + Wazuh Agent</td>
+                    </tr>
+                    <tr>
+                        <td>Мова запитів</td>
+                        <td>SPL (Search Processing Language)</td>
+                        <td>KQL / Lucene / EQL</td>
+                    </tr>
+                    <tr>
+                        <td>Дашборди</td>
+                        <td>Splunk Dashboards</td>
+                        <td>Kibana / Grafana</td>
+                    </tr>
+                    <tr>
+                        <td>SIEM правила</td>
+                        <td>Splunk ES (платний)</td>
+                        <td>Elastic Security + Wazuh Rules</td>
+                    </tr>
+                    <tr>
+                        <td>ML / Аномалії</td>
+                        <td>MLTK (платний)</td>
+                        <td>Elastic ML (базовий — безкоштовно)</td>
+                    </tr>
+                    <tr>
+                        <td>Endpoint Security</td>
+                        <td>Splunk UBA (платний)</td>
+                        <td class="check-yes">Wazuh XDR (безкоштовно)</td>
+                    </tr>
+                    <tr>
+                        <td>Compliance</td>
+                        <td>Splunk Compliance (платний)</td>
+                        <td class="check-yes">Wazuh SCA (безкоштовно)</td>
+                    </tr>
+                    <tr>
+                        <td>Спільнота</td>
+                        <td>Splunkbase</td>
+                        <td>GitHub + Reddit + Discord</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="sp-footer">
+        <p>
+            Створено для навчання кібербезпеці &bull; 2025-2026<br>
+            Всі згадані інструменти є власністю їх розробників.<br>
+            <a href="index.html">&larr; Повернутись на головну</a>
+        </p>
+    </footer>
+
+</div><!-- /sp-container -->
+
+<script src="splunk-script.js"></script>
+</body>
+</html>
